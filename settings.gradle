@@ -1,0 +1,2 @@
+rootProject.name = "QnAuthShell"
+include ':app'
