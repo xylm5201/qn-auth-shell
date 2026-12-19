@@ -25,7 +25,7 @@ import java.util.UUID;
 public class MainActivity extends Activity {
 
     private static final String VERIFY_BASE =
-            "https://zengjia.us.ci/verify](https://zengjia.us.ci/verify";
+            "https://zengjia.us.ci/verify";
     private static final String PREFS_NAME = "qn_auth_prefs";
 
     private EditText etCard;
