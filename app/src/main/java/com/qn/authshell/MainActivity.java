@@ -80,11 +80,16 @@ public class MainActivity extends Activity {
 
         SharedPreferences sp = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
         String savedCard = sp.getString("card", "");
-        if (!TextUtils.isEmpty(savedCard)) {
-            etCard.setText(savedCard);
-            verifyCard(savedCard, false);
-        }
+        long savedExpiresAt = sp.getLong("expires_at", 0L);
+        int savedDaysLeft = sp.getInt("days_left", 0);
+        long now = System.currentTimeMillis();
 
+        if (!TextUtils.isEmpty(savedCard) && savedExpiresAt > now) {
+            etCard.setText(savedCard);
+            long daysLeft = Math.max(1L, (long) Math.ceil((savedExpiresAt - now) / 86400000.0));
+            tvStatus.setText("已激活：验证通过 | 剩余 " + (savedDaysLeft > 0 ? Math.min(savedDaysLeft, daysLeft) : daysLeft) + " 天");
+            tvStatus.setTextColor(Color.parseColor("#34D399"));
+        }
         btnVerify.setOnClickListener(v -> {
             String card = etCard.getText().toString().trim().toUpperCase();
             if (TextUtils.isEmpty(card)) {
